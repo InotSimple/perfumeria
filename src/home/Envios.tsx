@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query"
-import Heading from "../components/Headings"
 import { Cargando, ErrorConsulta } from "../components/EstadoConsulta"
+import { SectionTitle } from "../components/SectionTitle"
 import { fetchEnvios } from "../services/envios.service"
 
 export const Envios = () => {
@@ -10,26 +10,26 @@ export const Envios = () => {
   })
 
   return (
-    <section className="py-20 bg-surface">
-      <div className="max-w-7xl mx-auto px-3">
-        <Heading level={2} className="text-muted">Empresas de envíos</Heading>
+    <section className="py-20">
+      <div className="contenedor">
+        <SectionTitle etiqueta="Entregas" titulo="Empresas de envío" className="mb-12" />
         {isPending ? (
           <Cargando />
         ) : isError ? (
           <ErrorConsulta mensaje={error.message} onReintentar={() => refetch()} />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full bg-background rounded-2xl text-left text-sm">
-              <thead className="bg-primary text-background">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-foreground text-white">
                 <tr>
-                  {["Código", "Empresa", "Teléfono", "Sitio Web", "Latitud", "Longitud"].map(h => (
-                    <th key={h} className="px-5 py-4 text-xs font-bold uppercase">{h}</th>
+                  {["Código", "Empresa", "Teléfono", "Sitio web", "Latitud", "Longitud"].map(h => (
+                    <th key={h} className="px-5 py-4 text-xs font-bold uppercase tracking-wide">{h}</th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="divide-y divide-border border-b border-border">
                 {data.map(({ idempresaenvio, nombre, telefono, sitio_web, latitud, longitud }) => (
-                  <tr key={idempresaenvio} className="hover:bg-surface-subtle transition-colors">
+                  <tr key={idempresaenvio} className="transition-colors hover:bg-surface">
                     <td className="px-5 py-4">{idempresaenvio}</td>
                     <td className="px-5 py-4 font-semibold">{nombre}</td>
                     <td className="px-5 py-4">{telefono}</td>

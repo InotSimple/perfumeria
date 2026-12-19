@@ -4,9 +4,9 @@ import { TiendaContenido } from "./TiendaContenido"
 export const Tienda = () => {
   return (
     <>
-      <PageHeader etiqueta="Buenos precios" titulo="Tienda" subtitulo="Las mejores marcas del mundo." />
+      <PageHeader etiqueta="Nuestra colección" titulo="Tienda" subtitulo="Perfumes y fragancias de las mejores marcas." />
       <section className="py-20">
-        <div className="max-w-screen-2xl mx-auto px-3">
+        <div className="mx-auto w-full max-w-screen-2xl px-6">
           <TiendaContenido />
         </div>
       </section>

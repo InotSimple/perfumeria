@@ -14,17 +14,17 @@ export const OficinasTabla = () => {
 
   return (
     <div className="overflow-x-auto">
-      <table className="w-full bg-background rounded-2xl text-left text-sm">
-        <thead className="bg-primary text-background">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-foreground text-white">
           <tr>
             {["Código", "Nombre", "Dirección", "Teléfono", "Ciudad", "País", "Latitud", "Longitud"].map(h => (
-              <th key={h} className="px-5 py-4 text-xs font-bold uppercase">{h}</th>
+              <th key={h} className="px-5 py-4 text-xs font-bold uppercase tracking-wide">{h}</th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-border">
+        <tbody className="divide-y divide-border border-b border-border">
           {oficinas.map(({ idoficina, nombre, direccion, telefono, ciudad, pais, latitud, longitud }) => (
-            <tr key={idoficina} className="hover:bg-surface-subtle transition-colors">
+            <tr key={idoficina} className="transition-colors hover:bg-surface">
               <td className="px-5 py-4">{idoficina}</td>
               <td className="px-5 py-4 font-semibold">{nombre}</td>
               <td className="px-5 py-4">{direccion}</td>

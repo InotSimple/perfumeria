@@ -4,9 +4,9 @@ import { EmpleadosTabla } from "./EmpleadosTabla"
 export const Empleados = () => {
   return (
     <>
-      <PageHeader etiqueta="Nuestro equipo" titulo="Empleados" subtitulo="Conoce a las personas que forman parte de nuestro equipo y hacen posible cada proyecto." />
+      <PageHeader etiqueta="Nuestro equipo" titulo="Empleados" subtitulo="Conoce a las personas que forman parte de nuestro equipo y hacen posible cada pedido." />
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-3">
+        <div className="contenedor">
           <EmpleadosTabla />
         </div>
       </section>

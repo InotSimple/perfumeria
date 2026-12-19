@@ -1,24 +1,25 @@
-import React from 'react';
+import React from "react"
 
-interface HeadingProps{
+interface HeadingProps {
     level?: 1 | 2 | 3 | 4;
-    children: React.ReactNode
-    className?: string
+    children: React.ReactNode;
+    className?: string;
 }
 
-const Heading: React.FC<HeadingProps> = ({level = 3, children, className = ""}) => {
-    const Tag = (`h${level}`) as 'h1' | 'h2' | 'h3 ' | 'h4'
-    const baseStyles = "font-sans font-bold tracking-tight"
+const Heading: React.FC<HeadingProps> = ({ level = 3, children, className = "" }) => {
+    const Tag = (`h${level}`) as 'h1' | 'h2' | 'h3' | 'h4'
 
-    const variants: Record<number,string> = {
-        1: "text-4xl md:text-5xl font-extrabold mb-6",
-        2: "text-2xl md:text-3xl font-extrabold mb-6",
-        3: "text-xl font-bold mb-3",
-        4: "text-lg font-semibold mb-2"
+    const baseStyles = "font-heading tracking-tight"
+
+    const variants: Record<number, string> = {
+        1: "text-5xl md:text-7xl font-light mb-6",
+        2: "text-3xl md:text-4xl font-light uppercase mb-6",
+        3: "text-xl font-medium mb-3",
+        4: "text-lg font-medium mb-2"
     }
     return React.createElement(
         Tag,
-        {className: `${baseStyles} ${variants[level]} ${className}`},
+        { className: `${baseStyles} ${variants[level] || variants[3]} ${className}` },
         children
     )
 }

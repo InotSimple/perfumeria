@@ -4,23 +4,17 @@ export const Pagina404 = () => {
   const navigate = useNavigate()
 
   return (
-    <section className="py-20">
-      <div className="max-w-7xl mx-auto px-3">
-        <p className="mb-2 text-8xl font-extrabold text-accent">404</p>
-        <h1 className="mb-4 text-3xl font-bold md:text-4xl">Página no encontrada</h1>
-        <p className="max-w-xl text-muted">
+    <section className="bg-surface-subtle py-24 text-center">
+      <div className="contenedor">
+        <p className="mb-0 font-script text-6xl leading-none text-accent">Ups</p>
+        <p className="mb-2 font-heading text-9xl font-extralight">404</p>
+        <h1 className="mb-4 font-heading text-2xl font-light uppercase">Página no encontrada</h1>
+        <p className="mx-auto max-w-md text-muted">
           No encontramos la página que buscas. Es posible que haya cambiado de dirección o que el enlace no sea correcto.
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <Link to="/" className="rounded-full bg-primary px-6 py-3 text-center font-semibold text-background hover:bg-secondary">
-            Volver al inicio
-          </Link>
-          <button
-            type="button"
-            onClick={() => navigate(-1)}
-            className="cursor-pointer rounded-full border border-border bg-surface px-6 py-3 font-semibold hover:bg-surface-subtle">
-            Volver atrás
-          </button>
+        <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+          <Link to="/" className="btn btn-solid">Volver al inicio</Link>
+          <button type="button" onClick={() => navigate(-1)} className="btn">Volver atrás</button>
         </div>
       </div>
     </section>
