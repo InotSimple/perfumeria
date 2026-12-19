@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { useState } from "react"
+import { useSearchParams } from "react-router"
 import { fetchCategorias } from "../../services/categorias.service"
 
 export const useCategorias = () => {
@@ -8,17 +8,16 @@ export const useCategorias = () => {
     queryFn: ({ signal }) => fetchCategorias(signal)
   })
 
-  const [idcategoriaSeleccionada, setIdcategoriaSeleccionada] = useState(1)
-  const [nombreCategoriaSeleccionada, setNombreCategoriaSeleccionada] = useState("")
-  const [totalCategoriaSeleccionada, setTotalCategoriaSeleccionada] = useState(0)
+  const [params, setParams] = useSearchParams()
 
   const categorias = Array.isArray(data) ? data : []
-  const hasCategorias = Array.isArray(data) && data.length > 0
+  const hasCategorias = categorias.length > 0
 
-  const seleccionarCategoria = (idcategoria: number, nombre: string, total: number) => {
-    setIdcategoriaSeleccionada(idcategoria)
-    setNombreCategoriaSeleccionada(nombre)
-    setTotalCategoriaSeleccionada(total)
+  const idEnUrl = Number(params.get("categoria"))
+  const seleccionada = categorias.find(c => c.idcategoria === idEnUrl) ?? categorias[0]
+
+  const seleccionarCategoria = (idcategoria: number) => {
+    setParams({ categoria: String(idcategoria) })
   }
 
   return {
@@ -28,8 +27,6 @@ export const useCategorias = () => {
     hasCategorias,
     refetch,
     seleccionarCategoria,
-    idcategoriaSeleccionada,
-    nombreCategoriaSeleccionada,
-    totalCategoriaSeleccionada
+    seleccionada
   }
 }

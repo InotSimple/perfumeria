@@ -1,13 +1,13 @@
 import { Outlet, ScrollRestoration } from "react-router"
 import { MainFooter } from "./MainFooter"
 import { MainHeader } from "./MainHeader"
-import { MainNav } from "./MainNav"
+import { TopBar } from "./TopBar"
 
 export const RootLayout = () => {
   return (
     <>
+      <TopBar />
       <MainHeader />
-      <MainNav />
       <main>
         <Outlet />
       </main>

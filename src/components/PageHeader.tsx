@@ -8,11 +8,11 @@ interface PageHeaderProps {
 
 export const PageHeader = ({ titulo, etiqueta, subtitulo }: PageHeaderProps) => {
     return (
-        <header className="py-12 bg-surface-subtle">
-            <div className="max-w-7xl mx-auto px-3">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent">{etiqueta}</p>
-                <Heading level={1}>{titulo}</Heading>
-                <p className="max-w-2xl text-muted">{subtitulo}</p>
+        <header className="bg-surface-subtle py-16 text-center">
+            <div className="contenedor">
+                {etiqueta && <p className="mb-0 font-script text-5xl leading-none text-accent md:text-6xl">{etiqueta}</p>}
+                <Heading level={1} className="mb-4! text-4xl! uppercase md:text-5xl!">{titulo}</Heading>
+                <p className="mx-auto max-w-2xl text-muted">{subtitulo}</p>
             </div>
         </header>
     )

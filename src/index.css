@@ -1,37 +1,51 @@
-@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,300..800&family=Raleway:wght@200..700&display=swap');
 @import "tailwindcss";
-@theme{
-    --font-sans: Urbanist, sans-serif;
-     /* 1. Superficies y Fondos */
-    --color-background: #F4F1E9;       /* Marfil cálido del lienzo general */
-    --color-surface: #FFFFFF;          /* Tarjetas y contenedores */
-    --color-surface-subtle: #EDE8DD;   /* Secciones secundarias y fondos suaves */
 
-    /* 2. Tipografía */
-    --color-foreground: #172538;       /* Azul carbón muy oscuro para títulos y texto principal */
-    --color-muted: #69717A;            /* Texto secundario, metadata y descripciones */
+@theme {
+    --font-sans: 'Nunito Sans', sans-serif;
+    --font-heading: 'Raleway', sans-serif;
+    --font-script: 'Mrs Saint Delafield', cursive;
 
-    /* 3. Acciones y Marca */
-    --color-primary: #162C45;          /* Azul marino principal de Loki.AI */
-    --color-secondary: #28435F;        /* Azul acero para hover y elementos secundarios */
-    --color-accent: #C9A253;           /* Dorado elegante para CTA, líneas e indicadores */
+    --color-background: #FFFFFF;
+    --color-surface: #F5F6FA;
+    --color-surface-subtle: #FAF8F7;
 
-    /* 4. Estados e Interacción */
-    --color-border: #DDD7CA;           /* Bordes cálidos y discretos */
-    --color-ring: #C9A253;             /* Focus visible dorado */
-    --color-success: #4F7A68;          /* Verde desaturado compatible con la paleta */
-    --color-warning: #D49A45;          /* Ámbar */
-    --color-danger: #B95752;           /* Rojo apagado */
+    --color-foreground: #1B1B1B;
+    --color-muted: #6F6F6F;
+
+    --color-primary: #1B1B1B;
+    --color-secondary: #3A3A3A;
+    --color-accent: #EE9B78;
+
+    --color-border: #E6E6EA;
+    --color-ring: #EE9B78;
+    --color-success: #4F7A68;
+    --color-warning: #D49A45;
+    --color-danger: #B95752;
 }
+
 @layer base {
-    body{
+    body {
         background-color: var(--color-background);
-        color: var(--color-foreground)
+        color: var(--color-foreground);
+        font-family: var(--font-sans);
     }
-    p{
-        @apply mb-4
+    p {
+        @apply mb-4 leading-7;
     }
-    p:last-child{
-        @apply mb-0
+    p:last-child {
+        @apply mb-0;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex cursor-pointer items-center justify-center border border-foreground px-8 py-4 text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-foreground hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+    }
+    .btn-solid {
+        @apply bg-foreground text-white hover:border-accent hover:bg-accent;
+    }
+    .contenedor {
+        @apply mx-auto w-full max-w-7xl px-6;
     }
 }

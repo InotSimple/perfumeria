@@ -5,12 +5,10 @@ interface ErrorConsultaProps {
 
 export const ErrorConsulta = ({ mensaje, onReintentar }: ErrorConsultaProps) => {
     return (
-        <div className="rounded-2xl bg-red-50 p-5 text-red-700">
+        <div className="border border-danger/40 bg-danger/5 p-5 text-danger">
             <p className="font-semibold">Ocurrió un error</p>
             <p className="text-sm">{mensaje}</p>
-            <button
-                onClick={onReintentar}
-                className="mt-3 cursor-pointer rounded-lg bg-red-600 px-4 py-2 text-sm text-white">
+            <button onClick={onReintentar} className="btn mt-3 border-danger px-5! py-2! text-danger hover:bg-danger!">
                 Reintentar
             </button>
         </div>

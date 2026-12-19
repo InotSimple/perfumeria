@@ -1,6 +1,7 @@
 import { Link } from "react-router"
 import { PageHeader } from "../../components/PageHeader"
 import { useCarrito } from "../../context/useCarrito"
+import { formatoPrecio } from "../../utils/precios"
 
 export const Carrito = () => {
   const { items, totalItems, totalPrecio, cambiarCantidad, quitar, vaciar } = useCarrito()
@@ -9,42 +10,38 @@ export const Carrito = () => {
     <>
       <PageHeader etiqueta="Tu compra" titulo="Carrito" subtitulo="Revisa los productos que elegiste antes de finalizar tu pedido." />
       <section className="py-20">
-        <div className="max-w-7xl mx-auto px-3">
+        <div className="contenedor">
           {items.length === 0 ? (
-            <div>
+            <div className="text-center">
               <p className="text-muted">Tu carrito está vacío.</p>
-              <Link to="/tienda" className="mt-4 inline-block rounded-full bg-primary px-6 py-3 font-semibold text-background hover:bg-secondary">
-                Ir a la tienda
-              </Link>
+              <Link to="/tienda" className="btn btn-solid mt-4">Ir a la tienda</Link>
             </div>
           ) : (
-            <div className="grid gap-8 lg:grid-cols-3">
-              <ul className="lg:col-span-2 divide-y divide-border rounded-2xl bg-surface">
+            <div className="grid gap-10 lg:grid-cols-3">
+              <ul className="list-none divide-y divide-border border-y border-border lg:col-span-2">
                 {items.map(({ idproducto, nombre, precio, imagen, cantidad }) => (
-                  <li key={idproducto} className="flex flex-wrap items-center gap-4 p-4">
-                    <img src={imagen} alt={nombre} className="size-20 rounded-lg object-cover" />
-                    <div className="flex-1 min-w-40">
-                      <Link to={`/productodetalle/${idproducto}`} className="font-semibold hover:text-accent">{nombre}</Link>
-                      <p className="mb-0 text-sm text-muted">S/ {precio.toFixed(2)} c/u</p>
+                  <li key={idproducto} className="flex flex-wrap items-center gap-5 py-5">
+                    <img src={imagen} alt={nombre} className="size-24 bg-surface object-contain p-2" />
+                    <div className="min-w-40 flex-1">
+                      <Link to={`/productodetalle/${idproducto}`} className="font-heading text-lg hover:text-accent">{nombre}</Link>
+                      <p className="mb-0 text-sm text-muted">{formatoPrecio(precio)} c/u</p>
                     </div>
-                    <div className="flex items-center rounded-full border border-border">
-                      <button onClick={() => cambiarCantidad(idproducto, cantidad - 1)} disabled={cantidad <= 1} className="size-9 cursor-pointer disabled:opacity-40" aria-label="Disminuir">−</button>
+                    <div className="flex items-center border border-foreground">
+                      <button onClick={() => cambiarCantidad(idproducto, cantidad - 1)} disabled={cantidad <= 1} className="size-10 cursor-pointer hover:bg-foreground hover:text-white disabled:opacity-40" aria-label="Disminuir">−</button>
                       <span className="min-w-8 text-center">{cantidad}</span>
-                      <button onClick={() => cambiarCantidad(idproducto, cantidad + 1)} className="size-9 cursor-pointer" aria-label="Aumentar">+</button>
+                      <button onClick={() => cambiarCantidad(idproducto, cantidad + 1)} className="size-10 cursor-pointer hover:bg-foreground hover:text-white" aria-label="Aumentar">+</button>
                     </div>
-                    <p className="mb-0 w-24 text-right font-semibold">S/ {(precio * cantidad).toFixed(2)}</p>
+                    <p className="mb-0 w-24 text-right font-semibold text-accent">{formatoPrecio(precio * cantidad)}</p>
                     <button onClick={() => quitar(idproducto)} className="cursor-pointer text-sm text-danger hover:underline">Quitar</button>
                   </li>
                 ))}
               </ul>
 
-              <aside className="h-fit rounded-2xl bg-surface p-6">
-                <h2 className="mb-4 text-xl font-bold">Resumen</h2>
+              <aside className="h-fit bg-surface p-8">
+                <h2 className="mb-6 border-b border-foreground pb-3 font-heading text-xl font-semibold uppercase">Resumen</h2>
                 <p className="flex justify-between"><span>Productos</span><span>{totalItems}</span></p>
-                <p className="flex justify-between text-lg font-semibold"><span>Total</span><span>S/ {totalPrecio.toFixed(2)}</span></p>
-                <button onClick={vaciar} className="mt-3 w-full cursor-pointer rounded-full border border-border px-6 py-3 hover:bg-surface-subtle">
-                  Vaciar carrito
-                </button>
+                <p className="flex justify-between text-xl font-semibold"><span>Total</span><span className="text-accent">{formatoPrecio(totalPrecio)}</span></p>
+                <button onClick={vaciar} className="btn mt-6 w-full">Vaciar carrito</button>
               </aside>
             </div>
           )}
